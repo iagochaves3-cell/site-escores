@@ -39,6 +39,16 @@ img,svg{max-width:100%}
   body>header,body>nav,body>aside{background:#fff !important}
 }
 </style>
+<style id="pp-fix-controles">
+/* controles nativos do site no tema escuro: sem isto o select fica preto no preto */
+select#condition{background:#0c2117 !important;color:#fff !important;
+  border:1px solid #426a56 !important;color-scheme:dark !important;-webkit-text-fill-color:#fff !important}
+select#condition option{background:#0c2117 !important;color:#fff !important}
+input#search,.search{background:#fff !important;color:#111 !important;-webkit-text-fill-color:#111 !important}
+input::placeholder,.search::placeholder{color:#6a7c70 !important;-webkit-text-fill-color:#6a7c70 !important}
+.condition-help{color:#b1c8bc !important}
+.condition-label{color:#f4fbf7 !important}
+</style>
 </head>
 <body><style id="pp-barra-voltar">
 #pp-barra{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:60px;
@@ -72,15 +82,18 @@ body{margin-top:60px!important}
 
 
 
+
 /* ===== pp-tema: camada visual do acervo pediatrico ===== */
 html{ -webkit-font-smoothing:antialiased }
 body{ text-rendering:optimizeLegibility }
 /* controles: so normaliza altura quando o site nao define um sistema proprio.
    min-height e MINIMO: nunca reduz um controle ja desenhado maior. */
 /* controles: herdam a altura que o site desenhou.
-   So aplicamos um minimo de toque quando o campo nao tem altura propria. */
+   min-height SEM !important: o que o site declarou (48px) vence; o campo
+   que nao declarou nada (22px) sobe para o minimo de toque. */
 button,input,select,textarea{
   font-family:"Helvetica Neue",Helvetica,Arial,system-ui,-apple-system,sans-serif !important;
+  min-height:42px;
 }
 input:focus-visible,select:focus-visible,textarea:focus-visible,
 button:focus-visible,a:focus-visible{ outline:2px solid currentColor !important; outline-offset:2px !important }
