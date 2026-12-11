@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#06140f"><meta name="description" content="Escores clínicos por especialidade, com critérios explícitos, interpretação prática, memória de cálculo e fontes."><title>Escores Clínicos</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306140f'/%3E%3Cpath d='M8 9h16M8 16h7m5 0h4M8 23h16' stroke='%239CFFCA' stroke-width='3'/%3E%3C/svg%3E"><link rel="stylesheet" href="style.css"><style id="pp-escuro">
+/* ===== tema escuro deste site — acento #3ddc97 ===== */
+:root,html,body{
+  --pp-ac:#3ddc97; --pp-bg:#06120e; --pp-bg2:#14201c; --pp-bg3:#1e2926;
+  --pp-fg:#f2f1ee; --pp-mut:#6e7573; --pp-line:#28332f; --pp-line2:#3c4643;
+  /* herda a intenção do site: sobrescreve o que ele declara */
+  --bg:#06120e !important; --background:#06120e !important; --paper:#06120e !important;
+  --base:#06120e !important; --fundo:#06120e !important; --body-bg:#06120e !important;
+  --panel:#14201c !important; --surface:#14201c !important; --card:#14201c !important;
+  --bg2:#14201c !important; --bg-2:#14201c !important; --surface-2:#1e2926 !important;
+  --fg:#f2f1ee !important; --text:#f2f1ee !important; --ink:#f2f1ee !important;
+  --foreground:#f2f1ee !important; --cor-texto:#f2f1ee !important;
+  --muted:#6e7573 !important; --dim:#6e7573 !important; --sub:#6e7573 !important;
+  --hint:#6e7573 !important; --muted-foreground:#6e7573 !important;
+  --line:#28332f !important; --border:#28332f !important; --rule:#28332f !important;
+  --borda:#28332f !important; --divider:#28332f !important;
+  --accent:#3ddc97 !important; --primary:#3ddc97 !important; --cor:#3ddc97 !important;
+  --brand:#3ddc97 !important; --destaque:#3ddc97 !important;
+  color-scheme:dark !important;
+}
+/* camada de segurança: só o que ficou claro sem variável */
+html,body{background:#06120e !important;color:#f2f1ee !important}
+body>header,body>nav,body>aside,nav.site,header.site{
+  background:#14201c !important;border-color:#28332f !important;color:#f2f1ee !important}
+body>main,body>footer{background:#06120e !important;color:#f2f1ee !important}
+table th{background:#1e2926 !important;color:#f2f1ee !important;border-color:#28332f !important}
+table td{border-color:#28332f !important}
+input,select,textarea{
+  background:#14201c !important;color:#f2f1ee !important;border:1px solid #3c4643 !important}
+input::placeholder,textarea::placeholder{color:#6e7573 !important}
+input:focus,select:focus,textarea:focus{border-color:#3ddc97 !important}
+button:hover,.btn:hover{border-color:#3ddc97 !important;color:#3ddc97 !important}
+/* imagens e cores fixas muito claras: não deixar "estourar" no escuro */
+img,svg{max-width:100%}
+@media print{
+  :root,html,body{--bg:#fff !important;--fg:#000 !important;background:#fff !important;color:#000 !important}
+  body>header,body>nav,body>aside{background:#fff !important}
+}
+</style>
+</head>
+<body>
+<style id="pp-barra-voltar">
+#pp-barra{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:60px;
+display:flex;align-items:center;gap:14px;padding:0 16px;
+background:#080808;border-bottom:1px solid #232323;
+font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+-webkit-font-smoothing:antialiased;box-shadow:0 2px 18px rgba(0,0,0,.55)}
+#pp-voltar{display:inline-flex;align-items:center;gap:10px;
+background:#f4f4f2;color:#080808;border:0;cursor:pointer;
+font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+padding:0 24px;height:42px;white-space:nowrap;min-height:0;
+transition:background .15s,color .15s,transform .12s}
+#pp-voltar:hover{background:#080808;color:#f4f4f2;outline:1px solid #f4f4f2;
+outline-offset:-1px;transform:translateX(-2px)}
+#pp-voltar span{font-size:15px;line-height:1;letter-spacing:0}
+#pp-barra .pp-sep{width:1px;height:22px;background:#2f2f2f;flex:0 0 auto}
+#pp-barra .pp-logo{display:flex;align-items:center;gap:8px;color:#f4f4f2;text-decoration:none;
+font-size:13px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+#pp-barra .pp-logo i{width:20px;height:20px;border:1.5px solid #f4f4f2;border-radius:50%;
+display:grid;place-items:center;font-style:normal;font-size:8px;font-weight:700}
+#pp-barra .pp-nome{margin-left:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;
+letter-spacing:.18em;text-transform:uppercase;color:#8a8a86;white-space:nowrap;
+overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+@media(max-width:640px){#pp-barra{height:54px;padding:0 10px;gap:10px}
+ #pp-voltar{height:38px;padding:0 14px;font-size:10px;letter-spacing:.1em}
+ #pp-barra .pp-nome{display:none}}
+@media print{#pp-barra{display:none!important}}
+</style>
+<div id="pp-barra" role="navigation" aria-label="Retornar ao painel">
+  <button id="pp-voltar" type="button" title="Retornar ao Painel Pediátrico">
+    <span aria-hidden="true">←</span> Retornar ao painel
+  </button>
+  <span class="pp-sep" aria-hidden="true"></span>
+  <a class="pp-logo" href="https://iagochaves3-cell.github.io/site-painel-pediatrico/"><i>PP</i>acervo pediátrico</a>
+  <span class="pp-nome">Escores Clínicos</span>
+</div>
+<script>
+(function(){
+"use strict";
+var PAINEL="https://iagochaves3-cell.github.io/site-painel-pediatrico/";
+function volta(){{
+  try{{ if(window.parent&&window.parent!==window&&window.parent.PAINEL_VOLTAR){{
+    window.parent.PAINEL_VOLTAR(); return; }} }}catch(e){{}}
+  if(document.referrer&&document.referrer.indexOf("site-painel-pediatrico")>=0){{
+    history.back(); return; }}
+  window.location.href=PAINEL;
+}}
+(function(){{ var b=document.getElementById("pp-barra");
+  function ajusta(){{ var h=b.offsetHeight||60;
+    document.body.style.setProperty("padding-top",h+"px","important");
+    document.body.style.setProperty("box-sizing","border-box","important"); }}
+  ajusta(); window.addEventListener("resize",ajusta); window.addEventListener("load",ajusta);
+}})();
+document.getElementById("pp-voltar").addEventListener("click",volta);
+document.addEventListener("keydown",function(e){{
+  if(e.key==="Escape"&&!e.defaultPrevented) volta(); }});
+}})();
+</script>
+<a class="skip" href="index.html#main">Ir para o conteúdo</a><header><a href="index.html#" class="brand"><span class="brandmark" aria-hidden="true">Σ</span><span>Escores <b>Clínicos</b></span></a><span class="header-note">REFERÊNCIA CLÍNICA · PT-BR</span></header><div class="layout"><aside class="sidebar"><p class="eyebrow">BIBLIOTECA</p><nav id="specialties" aria-label="Especialidades"></nav><div class="sidebar-bottom"><strong>Critério, cálculo, contexto.</strong><p>Apoio à avaliação médica. A condição clínica prevalece sobre a pontuação.</p><span>Catálogo ampliado · setembro 2026</span></div></aside><main id="main" tabindex="-1"><div id="app"></div></main></div><footer><span>Escores Clínicos</span><span>Os dados preenchidos ficam apenas nesta aba e não são salvos.</span></footer><script type="module" src="app.mjs"></script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a595dac71deadfc2',t:'MTc5NDQ4OTg0MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a595dac71deadfc2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
